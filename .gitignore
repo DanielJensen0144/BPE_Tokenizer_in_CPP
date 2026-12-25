@@ -1,2 +1,4 @@
 *.dSYM
 data/corpus.txt
+src/bpe_tokenizer
+src/tokenizer

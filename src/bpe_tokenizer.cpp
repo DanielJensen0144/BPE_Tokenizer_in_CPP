@@ -6,6 +6,8 @@
 #include <tuple>
 #include <vector>
 
+// globals
+
 #define TRAIN_CORPUS "../data/train.txt"
 #define TEST_CORPUS "../data/test.txt"
 #define NUM_MERGES 100
@@ -18,21 +20,15 @@ public:
     std::tuple<uint16_t, uint16_t> most_frequent_pair;
     uint32_t most_frequent_count = 0;
     void add_count(const std::tuple<uint16_t, uint16_t>& pair) {
-        if (!has_pair_(pair)) {
-            pair_counts[pair] = 1;
-        } else {
-            pair_counts[pair] += 1;
-        }
+        // look up once
+        uint32_t& pair_count = pair_counts[pair]; // inits at 0 if new pair
+        ++pair_count;
 
         // update most frequent pair
-        if (pair_counts[pair] > most_frequent_count) {
+        if (pair_count > most_frequent_count) {
             most_frequent_pair = pair;
-            most_frequent_count = pair_counts[pair];
+            most_frequent_count = pair_count;
         }
-    }
-private:
-    bool has_pair_(const std::tuple<uint16_t, uint16_t>& pair) {
-        return !(pair_counts.find(pair) == pair_counts.end());
     }
 };
 
