@@ -1,13 +1,13 @@
 CC = g++
 CFLAGS = -std=c++20 -Wall -Wextra -g
 
-all: byte_tokenizer tokenizer
+all: byte_tokenizer bpe_tokenizer
 
 byte_tokenizer: byte_tokenizer.cpp
 	$(CC) $(CFLAGS) -o byte_tokenizer byte_tokenizer.cpp
 
-tokenizer: tokenizer.cpp
-	$(CC) $(CFLAGS) -o tokenizer tokenizer.cpp
+bpe_tokenizer: bpe_tokenizer.cpp
+	$(CC) $(CFLAGS) -o bpe_tokenizer bpe_tokenizer.cpp
 
 clean:
-	rm -rf byte_tokenizer tokenizer *.dSYM
+	rm -rf byte_tokenizer bpe_tokenizer *.dSYM

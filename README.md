@@ -7,7 +7,7 @@ I figured that this would be a relevant project for myself to improve my skills 
 
 ## Usage
 ```
-make tokenizer
-./tokenizer <train file> <test file> <num merges>
-./tokenizer // for short default
+make bpe_tokenizer
+./bpe_tokenizer <train file> <test file> <num merges>
+./bpe_tokenizer // for short default
 ```
