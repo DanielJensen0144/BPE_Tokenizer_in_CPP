@@ -47,6 +47,7 @@ public:
 
     void fit(const std::string& text, uint16_t num_merges) {
         std::vector<uint16_t> tokens = get_bytes_(text);
+        uint32_t n_tokens = tokens.size();
         PairCounter pairs;
         std::tuple<uint16_t, uint16_t> pair;
         uint16_t label;
@@ -54,11 +55,8 @@ public:
             label = 256 + i;
             pairs = get_pairs_(tokens);
 
-            // find most frequent pair
             pair = pairs.most_frequent_pair;
-
-            // merge
-            merge_(tokens, pair, label);
+            merge_(tokens, n_tokens, pair, label);
 
             // add vocabulary and merges
             merges.push_back(pair);
@@ -67,17 +65,18 @@ public:
     }
     std::vector<uint16_t> encode(const std::string& text) {
         std::vector<uint16_t> tokens = get_bytes_(text);
+        uint32_t n_tokens = tokens.size();
         uint16_t label;
         std::tuple<uint16_t, uint16_t> merge;
         for (uint16_t i=0; i < merges.size(); ++i) {
             label = 256 + i;
             merge = merges[i];
-            merge_(tokens, merge, label);
+            merge_(tokens, n_tokens, merge, label);
         }
         return tokens;
     }
     std::string decode(const std::vector<uint16_t>& tokens) {
-        std::string decoded;
+        std::string decoded = "";
         for (uint16_t t : tokens) decoded += vocab[t];
         return decoded;
     }
@@ -105,24 +104,25 @@ private:
     }
 
     void merge_(std::vector<uint16_t>& tokens,
+                uint32_t& n_tokens,
                 const std::tuple<uint16_t, uint16_t>& pair,
                 const uint16_t label) {
         uint16_t left = std::get<0>(pair);
         uint16_t right = std::get<1>(pair);
-        uint32_t n_tokens = tokens.size();
-
         std::vector<uint16_t> new_tokens;
+
         uint32_t i = 0;
         while (i < n_tokens) {
-            if (i < n_tokens - 1 && tokens[i] == left && tokens[i+1] == right) {
+            if (tokens[i] == left && tokens[i+1] == right) {
                 new_tokens.push_back(label);
                 i += 2;
             } else {
                 new_tokens.push_back(tokens[i]);
-                i += 1;
+                ++i;
             }
         }
         tokens = new_tokens;
+        n_tokens = tokens.size();
     }
 };
 
